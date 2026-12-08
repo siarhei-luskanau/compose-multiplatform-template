@@ -53,7 +53,7 @@ dependencies {
 }
 
 allprojects {
-    apply(from = "$rootDir/ktlint.gradle")
+    apply(from = "$rootDir/ktlint.gradle.kts")
     apply(plugin = "io.gitlab.arturbosch.detekt")
     detekt {
         parallel = true
