@@ -9,7 +9,7 @@ build-android-compileSdk = "37"
 build-android-compileSdkMinor = "2"
 build-android-minSdk = "30"
 build-android-targetSdk = "37"
-composable-preview-scanner = "0.9.3"
+composable-preview-scanner = "0.11.1"
 compose-multiplatform = "1.13.0"
 detekt = "1.23.8"
 javaVersion = "21"
@@ -31,7 +31,7 @@ ktlint = "2.0.0"
 ktor = "3.6.2"
 leakcanary = "2.14"
 robolectric = "4.18.1"
-roborazzi = "1.81.0"
+roborazzi = "1.82.0"
 
 [libraries]
 android-tools-gradle = { module = "com.android.tools.build:gradle", version.ref = "agp" }
