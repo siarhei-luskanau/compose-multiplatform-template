@@ -14,6 +14,7 @@ kotlin {
             dependencies {
                 implementation(libs.composable.preview.scanner.android)
                 implementation(libs.roborazzi)
+                implementation(libs.roborazzi.accessibility.check)
                 implementation(libs.roborazzi.compose)
                 implementation(libs.roborazzi.compose.preview.scanner.support)
             }

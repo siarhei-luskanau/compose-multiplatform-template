@@ -54,6 +54,19 @@ works around this by extracting `sqlite-bundled-jvm`'s natives and pointing
 `androidx.sqlite.driver.bundled.path`/`.name` system properties at them for any
 `*AndroidHostTest*`/`*IosSimulator*` test task, in every module.
 
+### Accessibility tests
+
+Modules with `id("roborazziConvention")` can check a screen's accessibility here (Android
+only). `uiMain`'s `MainScreenAndroidHostTest` shows both kinds:
+
+- `checkRoboAccessibility(...)` runs Google's Accessibility Test Framework (missing
+  labels, text contrast) and fails on warnings or errors. It runs in plain
+  `testAndroidHostTest`. Don't rely on it for touch target size: Roborazzi's own sample
+  notes that check doesn't trigger for a small Compose button.
+- `captureRoboImage` with `CaptureType.AccessibilityLegend()` records what a screen reader
+  focuses, in order, as a reference image. It is only compared by `verifyRoborazzi`; after
+  an intended change, run `recordRoborazzi` and review the image.
+
 ## `androidTest` — instrumented, real device/emulator
 
 Only `app:androidApp` has this today (`AppAndroidTest` launches the real `AppActivity`
@@ -91,6 +104,7 @@ as `androidHostTest` applies here (see above).
 | Pure logic, repository, ktor client, DI wiring | `commonTest` |
 | A new `@Preview` composable renders correctly | Nothing to write — add `@Preview`, run `recordRoborazzi` |
 | Something requiring Android `Context`/Robolectric | `androidHostTest` |
+| Screen reader labels, focus order, contrast | `androidHostTest` (see `MainScreenAndroidHostTest`) |
 | Real activity lifecycle, permissions, hardware | `app/androidApp`'s `androidTest` (managed device) |
 | Browser-only behavior | `jsBrowserTest` / `wasmJsBrowserTest` |
 | iOS-only behavior | `iosSimulatorArm64Test` (`iosTest` source set) |
