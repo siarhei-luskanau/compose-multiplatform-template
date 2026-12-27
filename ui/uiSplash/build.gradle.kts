@@ -12,6 +12,9 @@ kotlin {
             implementation(projects.core.coreCommon)
             implementation(projects.ui.uiCommon)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
     }
 }
 
