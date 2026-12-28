@@ -66,7 +66,7 @@ one affected target, not just "it compiles."
 ./gradlew verifyRoborazzi                  # if you touched any @Preview composable
 ```
 
-CI's `Android`, `Desktop`, `WebJs`, `WebWasmJs`, and `iOS` jobs build (not run) each
+CI's `Build` job (matrix: `Android`, `Desktop`, `WebJs`, `WebWasmJs`, `iOS`) builds (not runs) each
 target's artifact — `assembleDebug`/`assembleRelease`, `:app:desktopApp:jar`,
 `jsBrowserDistribution`, `wasmJsBrowserDistribution`, `ciIos`. A green build on these is
 necessary but not sufficient — it doesn't prove the app actually launches.
