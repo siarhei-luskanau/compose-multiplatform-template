@@ -63,9 +63,11 @@ only). `uiMain`'s `MainScreenAndroidHostTest` shows both kinds:
   labels, text contrast) and fails on warnings or errors. It runs in plain
   `testAndroidHostTest`. Don't rely on it for touch target size: Roborazzi's own sample
   notes that check doesn't trigger for a small Compose button.
-- `captureRoboImage` with `CaptureType.AccessibilityLegend()` records what a screen reader
-  focuses, in order, as a reference image. It is only compared by `verifyRoborazzi`; after
-  an intended change, run `recordRoborazzi` and review the image.
+- `captureRoboImage` with `CaptureType.AccessibilityLegend(failOnNoLabel = true)` records
+  what a screen reader focuses, in order, as a reference image. It is only compared by
+  `verifyRoborazzi`; after an intended change, run `recordRoborazzi` and review the image.
+  `failOnNoLabel` also fails record and verify when an element has no label, even if the
+  image matches. Plain `testAndroidHostTest` captures nothing, so it can't fail there.
 
 ## `androidTest` — instrumented, real device/emulator
 

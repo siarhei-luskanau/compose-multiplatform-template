@@ -39,7 +39,9 @@ class MainScreenAndroidHostTest {
         composeTestRule.setContent { MainScreenPreview() }
         composeTestRule.onRoot().captureRoboImage(
             roborazziOptions =
-                RoborazziOptions(captureType = RoborazziOptions.CaptureType.AccessibilityLegend()),
+                RoborazziOptions(
+                    captureType = RoborazziOptions.CaptureType.AccessibilityLegend(failOnNoLabel = true),
+                ),
         )
     }
 }
